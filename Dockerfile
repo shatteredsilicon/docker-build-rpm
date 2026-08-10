@@ -5,8 +5,7 @@ RUN microdnf -y update || /bin/true
 RUN microdnf -y install yum
 RUN yum -y install epel-release
 RUN dnf module enable -y nodejs:22
-RUN yum -y --allowerasing install nodejs npm yum-utils rpmdevtools createrepo_c mock git \
-        jq make gcc-c++ rsync rkhunter coreutils file
+RUN yum -y --allowerasing install nodejs npm yum-utils rpmdevtools createrepo_c mock git jq make gcc-c++ rsync rkhunter coreutils file
 
 COPY go.repo /etc/yum.repos.d/go.repo
 RUN yum install -y golang
