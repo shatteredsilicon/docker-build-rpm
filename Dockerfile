@@ -8,7 +8,7 @@ RUN dnf module enable -y nodejs:22
 RUN yum -y --allowerasing install nodejs npm yum-utils rpmdevtools createrepo_c mock git jq make gcc-c++ rsync rkhunter coreutils file
 
 COPY go.repo /etc/yum.repos.d/go.repo
-RUN yum install -y golang
+RUN yum install -y golang-1.26.7
 
 RUN npm uninstall -g yarn pnpm && npm install -g corepack
 
